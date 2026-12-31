@@ -1,19 +1,15 @@
-/* Lee Bernard · personal site · small vanilla JS helpers */
 (function () {
   "use strict";
 
-  /* ---------- Theme toggle (remembers choice, follows system otherwise) ---------- */
+  // Light and dark. The starting theme is set in the head of index.html.
   const root = document.documentElement;
   const toggle = document.getElementById("themeToggle");
-  const stored = safeGet("theme");
-  if (stored === "light" || stored === "dark") root.dataset.theme = stored;
-  else if (window.matchMedia("(prefers-color-scheme: light)").matches) root.dataset.theme = "light";
 
   toggle.addEventListener("click", () => {
     const next = root.dataset.theme === "light" ? "dark" : "light";
-    const apply = () => { root.dataset.theme = next; safeSet("theme", next); };
+    const apply = () => { root.dataset.theme = next; saveTheme(next); };
     if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return apply();
-    // grow the new theme out of the toggle as a circle
+    // Grow the new theme out of the toggle as a circle.
     const r = toggle.getBoundingClientRect();
     const x = r.left + r.width / 2, y = r.top + r.height / 2;
     const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
@@ -25,10 +21,11 @@
     });
   });
 
-  function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode, ignore */ } }
+  function saveTheme(value) {
+    try { localStorage.setItem("theme", value); } catch (e) { /* storage is blocked in some private windows */ }
+  }
 
-  /* ---------- Menu on small screens ---------- */
+  // Menu on small screens
   const nav = document.querySelector(".nav");
   const menuBtn = document.getElementById("menuToggle");
   function setMenu(open) {
@@ -39,72 +36,42 @@
   menuBtn.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
   document.querySelectorAll(".nav-links a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
   document.addEventListener("click", (e) => { if (!nav.contains(e.target)) setMenu(false); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
-
-  /* ---------- Cursor glow ---------- */
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!reduceMotion && matchMedia("(pointer: fine)").matches) {
-    window.addEventListener("pointermove", (e) => {
-      root.style.setProperty("--mx", e.clientX + "px");
-      root.style.setProperty("--my", e.clientY + "px");
-    }, { passive: true });
-  }
-
-  /* ---------- Rotating hero word ---------- */
-  /* kept short so the line never wraps, even on a phone */
-  const words = ["web apps.", "AI assistants.", "games.", "chess robots.", "clean code.", "useful things."];
-  const rotator = document.getElementById("rotator");
-  let wi = 0;
-  if (!reduceMotion) {
-    setInterval(() => {
-      const current = rotator.querySelector("span:not(.out)");
-      if (current) { current.classList.add("out"); setTimeout(() => current.remove(), 350); }
-      wi = (wi + 1) % words.length;
-      const next = document.createElement("span");
-      next.textContent = words[wi];
-      rotator.appendChild(next);
-    }, 2600);
-  }
-
-  /* ---------- Reveal on scroll ---------- */
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
-  }, { threshold: 0.12 });
-  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
-
-  /* ---------- Live repo count (fails quietly, keeps the static number) ---------- */
-  fetch("https://api.github.com/users/Lerbernard")
-    .then((r) => (r.ok ? r.json() : null))
-    .then((u) => { if (u && u.public_repos) document.getElementById("statRepos").textContent = u.public_repos; })
-    .catch(() => {});
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !nav.classList.contains("is-open")) return;
+    if (nav.querySelector(".nav-links").contains(document.activeElement)) menuBtn.focus();
+    setMenu(false);
+  });
 
   document.getElementById("year").textContent = new Date().getFullYear();
 
-  /* ---------- Resume viewer: PDF on desktop, image on phones ---------- */
+  // Resume viewer: the PDF itself, or a picture of it on phones and in browsers that can't show PDFs
   const resumeDialog = document.getElementById("resumeDialog");
   const resumeFrame = resumeDialog.querySelector(".resume-pdf");
   document.getElementById("viewResume").addEventListener("click", () => {
-    if (!resumeFrame.src && window.matchMedia("(min-width: 721px)").matches) resumeFrame.src = resumeFrame.dataset.src;
+    const usePdf = window.matchMedia("(min-width: 641px)").matches && navigator.pdfViewerEnabled !== false;
+    resumeDialog.classList.toggle("as-image", !usePdf);
+    if (usePdf && !resumeFrame.src) resumeFrame.src = resumeFrame.dataset.src;
     if (typeof resumeDialog.showModal === "function") resumeDialog.showModal();
     else window.open("Lee_Bernard_Resume.pdf", "_blank", "noopener");
   });
   document.getElementById("closeResume").addEventListener("click", () => resumeDialog.close());
   resumeDialog.addEventListener("click", (e) => { if (e.target === resumeDialog) resumeDialog.close(); });
 
-  /* ---------- Tic-Tac-Toe vs minimax ---------- */
+  // Tic-tac-toe
   const HUMAN = "O", AI = "X";
   const LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
   const cells = Array.from(document.querySelectorAll(".cell"));
   const status = document.getElementById("gameStatus");
+  const aiMove = document.getElementById("aiMove");   // read out by screen readers, not shown
   const score = { you: 0, draw: 0, ai: 0 };
   let board, over, level = "easy", busy = false;
 
-  /* Easy/Hard toggle: one pill slides between the two buttons */
+  // The white block slides between Easy and Hard.
   const seg = document.querySelector(".seg");
   const thumb = seg.querySelector(".seg-thumb");
   function moveThumb(btn) {
     thumb.style.width = btn.offsetWidth + "px";
-    thumb.style.transform = "translateX(" + (btn.offsetLeft - 4) + "px)";
+    thumb.style.transform = "translateX(" + (btn.offsetLeft - 3) + "px)";
   }
   moveThumb(seg.querySelector(".seg-btn.is-active"));
   requestAnimationFrame(() => seg.classList.add("is-ready"));   // no slide on first paint
@@ -113,8 +80,10 @@
   document.querySelectorAll(".seg-btn").forEach((b) => {
     b.addEventListener("click", () => {
       if (b.classList.contains("is-active")) return;
-      document.querySelectorAll(".seg-btn").forEach((x) => x.classList.remove("is-active"));
-      b.classList.add("is-active");
+      document.querySelectorAll(".seg-btn").forEach((x) => {
+        x.classList.toggle("is-active", x === b);
+        x.setAttribute("aria-pressed", String(x === b));
+      });
       moveThumb(b);
       level = b.dataset.level;
       reset();
@@ -126,8 +95,9 @@
   function reset() {
     board = Array(9).fill(null);
     over = false; busy = false;
-    cells.forEach((c) => { c.textContent = ""; c.className = "cell"; c.disabled = false; });
-    say(`You're <b class="o">O</b>. Your move.`);
+    cells.forEach((c, i) => { c.textContent = ""; c.className = "cell"; c.removeAttribute("aria-disabled"); label(i, "empty"); });
+    aiMove.textContent = "";
+    say("You're O. Your move.");
   }
 
   function play(i) {
@@ -135,12 +105,14 @@
     mark(i, HUMAN);
     if (finish()) return;
     busy = true;
-    say("Thinking…");
+    const game = board;
     setTimeout(() => {
+      if (game !== board) return;   // New game was pressed in the meantime
       const move = level === "hard" ? bestMove() : easyMove();
       mark(move, AI);
+      aiMove.textContent = "Computer played row " + (Math.floor(move / 3) + 1) + ", column " + (move % 3 + 1) + ".";
       busy = false;
-      if (!finish()) say(`Your move.`);
+      if (!finish()) say("Your move.");
     }, 380);
   }
 
@@ -148,8 +120,13 @@
     board[i] = who;
     const c = cells[i];
     c.textContent = who;
-    c.classList.add(who.toLowerCase(), "pop");
-    c.disabled = true;
+    c.classList.add(who.toLowerCase());
+    c.setAttribute("aria-disabled", "true");
+    label(i, who);
+  }
+
+  function label(i, what) {
+    cells[i].setAttribute("aria-label", "Row " + (Math.floor(i / 3) + 1) + ", column " + (i % 3 + 1) + ", " + what);
   }
 
   function winner(b) {
@@ -161,21 +138,22 @@
     const w = winner(board);
     if (!w) return false;
     over = true;
-    cells.forEach((c) => (c.disabled = true));
-    if (w.who === "draw") { score.draw++; say("Draw. Classic tic-tac-toe."); }
-    else if (w.who === HUMAN) { score.you++; w.line.forEach((i) => cells[i].classList.add("win")); say(level === "hard" ? "Wait, what? You beat hard mode. Screenshot that." : "You win! Try hard mode if you're feeling brave."); }
-    else { score.ai++; w.line.forEach((i) => cells[i].classList.add("win")); say("The AI wins this one. New game?"); }
+    cells.forEach((c) => c.setAttribute("aria-disabled", "true"));
+    if (w.line) w.line.forEach((i) => cells[i].classList.add("win"));
+    if (w.who === "draw") { score.draw++; say("It's a draw."); }
+    else if (w.who === HUMAN) { score.you++; say(level === "hard" ? "You won on Hard. That's a bug, so please tell me." : "You won. Now try it on Hard."); }
+    else { score.ai++; say("The computer won."); }
     document.getElementById("scoreYou").textContent = score.you;
     document.getElementById("scoreDraw").textContent = score.draw;
     document.getElementById("scoreAi").textContent = score.ai;
     return true;
   }
 
-  function say(html) { status.innerHTML = html; }
+  function say(text) { status.textContent = text; }
 
   function empties(b) { return b.map((v, i) => (v ? null : i)).filter((v) => v !== null); }
 
-  /* easy: blocks or wins when obvious 60% of the time, otherwise random */
+  // Easy: takes a win or a block 60% of the time, otherwise plays at random.
   function easyMove() {
     const e = empties(board);
     if (Math.random() < 0.6) {
@@ -186,7 +164,7 @@
     return e[Math.floor(Math.random() * e.length)];
   }
 
-  /* hard: full minimax, never loses */
+  // Hard: checks every possible game (minimax), so it never loses.
   function bestMove() {
     let best = -Infinity, move = empties(board)[0];
     for (const i of empties(board)) {
