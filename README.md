@@ -1,45 +1,22 @@
 # lerbernard.github.io
 
-Personal site for Lee Bernard. Plain HTML, CSS and JavaScript, no build step.
+My personal site: https://lerbernard.github.io
 
-| File | What it is |
-| --- | --- |
-| `index.html` | The whole page: hero with a playable tic-tac-toe, projects, experience, research, about, contact |
-| `styles.css` | Theme (dark by default, light toggle), layout |
-| `script.js` | Theme toggle, rotating hero word, scroll reveals, live repo count, minimax tic-tac-toe |
-| `Lee_Bernard_Resume.pdf` | Linked from the "Résumé" button in the nav |
-| `paper-ar-sustainability.pdf` | Accepted version of the IEEE ICIICE 2026 paper, with the IEEE copyright notice IEEE requires; the DOI link points to the published version |
-| `poster-cybersecurity-suncoast.pdf` | CIS 5377 cybersecurity poster (Eagle X), linked from Projects |
+It's one page of plain HTML, CSS and JavaScript, with no build step. GitHub Pages publishes whatever is on `main`.
 
-## Preview locally
+- `index.html`: the page and its text
+- `images/`: photos, posters and screenshots
+- `styles.css`: layout, colors and the light theme. The colors are at the top of the file.
+- `script.js`: the light/dark switch, the phone menu, the changing headline, the résumé viewer and tic-tac-toe
+- `fonts/`: Archivo, free to use under the license in `fonts/OFL.txt`
+- `Lee_Bernard_Resume.pdf` and `images/resume-preview.jpg`: my résumé and the picture of it that phones show. Change both together.
+- `paper-ar-sustainability.pdf`: the accepted version of our ICIICE 2026 paper. IEEE requires the copyright notice on its first page.
+- `poster-*.pdf`: posters linked from the projects
+
+To add a project, copy one of the `<li class="tl-item">` blocks in the Projects section of `index.html` and change the date, text, tags and links. The newest one goes first.
+
+To see it on your own computer, run this in the folder and open http://localhost:8765:
 
 ```bash
 python -m http.server 8765
 ```
-
-Then open http://localhost:8765.
-
-## Publish on GitHub Pages
-
-The repo `Lerbernard/Lerbernard.github.io` already exists (it holds a 2022 placeholder page).
-Replace its contents with these files and push to `main`:
-
-```bash
-git init
-git add .
-git commit -m "New personal site"
-git branch -M main
-git remote add origin https://github.com/Lerbernard/Lerbernard.github.io.git
-git push -u origin main --force
-```
-
-GitHub Pages serves a `<username>.github.io` repo from the root of `main` automatically.
-If it does not appear within a couple of minutes, check Settings > Pages in the repo and make
-sure Source is "Deploy from a branch", branch `main`, folder `/ (root)`.
-
-## Things to update over time
-
-- **Résumé**: drop a new `Lee_Bernard_Resume.pdf` in the folder and push.
-- **Projects**: each project is an `<article class="project">` in `index.html`. Copy one, change the
-  text, tags and links.
-- **Colours**: `--accent` (FGCU emerald green) for links and tags, `--accent-2` (FGCU cobalt blue) for the rotating hero word; both at the top of `styles.css`, with dark and light values.
