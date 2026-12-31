@@ -26,7 +26,7 @@
     })();
   </script>
   <noscript><style>
-    .game, #viewResume, #themeToggle, .nav .menu-toggle { display: none; }
+    .stage, .play, .demo, .years, .readout, .lab-hint, #viewResume, #themeToggle, .nav .menu-toggle { display: none; }
     @media (max-width: 900px) {
       .nav { flex-wrap: wrap; }
       .nav-links { display: flex; position: static; flex-flow: row wrap; gap: 0 20px; padding: 0; border: 0; }
@@ -34,6 +34,21 @@
   </style></noscript>
 </head>
 <body>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <pattern id="infill" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0h5" stroke="#fff" stroke-opacity=".22" stroke-width="1.6"/></pattern>
+      <symbol id="piece-x" viewBox="-6 -4 112 114" overflow="visible"><g class="px-c" transform="translate(0 9.0)"><path d="M50 31.6 76.8 4.8 95.2 23.2 68.4 50 95.2 76.8 76.8 95.2 50 68.4 23.2 95.2 4.8 76.8 31.6 50 4.8 23.2 23.2 4.8z" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></g><g class="px-b" transform="translate(0 7.5)"><path d="M50 31.6 76.8 4.8 95.2 23.2 68.4 50 95.2 76.8 76.8 95.2 50 68.4 23.2 95.2 4.8 76.8 31.6 50 4.8 23.2 23.2 4.8z" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></g><g class="px-c" transform="translate(0 6.0)"><path d="M50 31.6 76.8 4.8 95.2 23.2 68.4 50 95.2 76.8 76.8 95.2 50 68.4 23.2 95.2 4.8 76.8 31.6 50 4.8 23.2 23.2 4.8z" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></g><g class="px-b" transform="translate(0 4.5)"><path d="M50 31.6 76.8 4.8 95.2 23.2 68.4 50 95.2 76.8 76.8 95.2 50 68.4 23.2 95.2 4.8 76.8 31.6 50 4.8 23.2 23.2 4.8z" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></g><g class="px-c" transform="translate(0 3.0)"><path d="M50 31.6 76.8 4.8 95.2 23.2 68.4 50 95.2 76.8 76.8 95.2 50 68.4 23.2 95.2 4.8 76.8 31.6 50 4.8 23.2 23.2 4.8z" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></g><g class="px-b" transform="translate(0 1.5)"><path d="M50 31.6 76.8 4.8 95.2 23.2 68.4 50 95.2 76.8 76.8 95.2 50 68.4 23.2 95.2 4.8 76.8 31.6 50 4.8 23.2 23.2 4.8z" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></g><g class="px-a"><path d="M50 31.6 76.8 4.8 95.2 23.2 68.4 50 95.2 76.8 76.8 95.2 50 68.4 23.2 95.2 4.8 76.8 31.6 50 4.8 23.2 23.2 4.8z" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></g><g fill="url(#infill)"><path d="M50 31.6 76.8 4.8 95.2 23.2 68.4 50 95.2 76.8 76.8 95.2 50 68.4 23.2 95.2 4.8 76.8 31.6 50 4.8 23.2 23.2 4.8z" stroke="none" stroke-width="5" stroke-linejoin="round"/></g></symbol>
+      <symbol id="piece-o" viewBox="-6 -4 112 114" overflow="visible"><g class="po-c" transform="translate(0 9.0)"><path fill-rule="evenodd" d="M50 4a46 46 0 1 0 0 92 46 46 0 0 0 0-92zm0 26a20 20 0 1 1 0 40 20 20 0 0 1 0-40z"/></g><g class="po-b" transform="translate(0 7.5)"><path fill-rule="evenodd" d="M50 4a46 46 0 1 0 0 92 46 46 0 0 0 0-92zm0 26a20 20 0 1 1 0 40 20 20 0 0 1 0-40z"/></g><g class="po-c" transform="translate(0 6.0)"><path fill-rule="evenodd" d="M50 4a46 46 0 1 0 0 92 46 46 0 0 0 0-92zm0 26a20 20 0 1 1 0 40 20 20 0 0 1 0-40z"/></g><g class="po-b" transform="translate(0 4.5)"><path fill-rule="evenodd" d="M50 4a46 46 0 1 0 0 92 46 46 0 0 0 0-92zm0 26a20 20 0 1 1 0 40 20 20 0 0 1 0-40z"/></g><g class="po-c" transform="translate(0 3.0)"><path fill-rule="evenodd" d="M50 4a46 46 0 1 0 0 92 46 46 0 0 0 0-92zm0 26a20 20 0 1 1 0 40 20 20 0 0 1 0-40z"/></g><g class="po-b" transform="translate(0 1.5)"><path fill-rule="evenodd" d="M50 4a46 46 0 1 0 0 92 46 46 0 0 0 0-92zm0 26a20 20 0 1 1 0 40 20 20 0 0 1 0-40z"/></g><g class="po-a"><path fill-rule="evenodd" d="M50 4a46 46 0 1 0 0 92 46 46 0 0 0 0-92zm0 26a20 20 0 1 1 0 40 20 20 0 0 1 0-40z"/></g><g fill="url(#infill)"><path fill-rule="evenodd" d="M50 4a46 46 0 1 0 0 92 46 46 0 0 0 0-92zm0 26a20 20 0 1 1 0 40 20 20 0 0 1 0-40z"/></g></symbol>
+      <symbol id="x-flat" viewBox="-6 -4 112 114" overflow="visible"><path d="M50 31.6 76.8 4.8 95.2 23.2 68.4 50 95.2 76.8 76.8 95.2 50 68.4 23.2 95.2 4.8 76.8 31.6 50 4.8 23.2 23.2 4.8z"/></symbol>
+      <symbol id="pawn" viewBox="0 0 100 100"><circle cx="50" cy="36" r="15"/><path d="M37 47h26l-3 6q2 16 13 29H27q11-13 13-29z"/><path d="M24 94h52a4 4 0 0 0 4-4q0-9-9-11H29q-9 2-9 11a4 4 0 0 0 4 4z"/></symbol>
+      <symbol id="rook" viewBox="0 0 100 100"><path d="M27 16h12v8h6v-8h10v8h6v-8h12v21l-9 7 4 38H32l4-38-9-7z"/><path d="M24 94h52a4 4 0 0 0 4-4q0-9-9-11H29q-9 2-9 11a4 4 0 0 0 4 4z"/></symbol>
+      <symbol id="bishop" viewBox="0 0 100 100"><circle cx="50" cy="12" r="6"/><path d="M50 17q20 18 15 35-2 6-6 8l7 22H34l7-22q-4-2-6-8-5-17 15-35z"/><path d="M24 94h52a4 4 0 0 0 4-4q0-9-9-11H29q-9 2-9 11a4 4 0 0 0 4 4z"/></symbol>
+      <symbol id="queen" viewBox="0 0 100 100"><path d="M22 30l13 18 3-28 12 24 12-24 3 28 13-18-9 34-3 18H34l-3-18z"/><circle cx="22" cy="28" r="5"/><circle cx="38" cy="18" r="5"/><circle cx="62" cy="18" r="5"/><circle cx="78" cy="28" r="5"/><path d="M24 94h52a4 4 0 0 0 4-4q0-9-9-11H29q-9 2-9 11a4 4 0 0 0 4 4z"/></symbol>
+      <symbol id="king" viewBox="0 0 100 100"><path d="M46 4h8v8h8v8h-8v8h-8v-8h-8v-8h8z"/><path d="M50 32q28-9 28 12 0 14-13 23l4 15H31l4-15Q22 58 22 44q0-21 28-12z"/><path d="M24 94h52a4 4 0 0 0 4-4q0-9-9-11H29q-9 2-9 11a4 4 0 0 0 4 4z"/></symbol>
+      <symbol id="knight" viewBox="0 0 100 100"><path d="M31 82q-1-24 17-38-10 1-15 9-7 3-11-5l4-12q9-13 18-18l2-11 10 10q23 8 20 42-1 13-4 23z"/><circle class="eye" cx="43" cy="30" r="2.6"/><path d="M24 94h52a4 4 0 0 0 4-4q0-9-9-11H29q-9 2-9 11a4 4 0 0 0 4 4z"/></symbol>
+    </defs>
+  </svg>
 
   <header class="nav">
     <button class="nav-icon menu-toggle" type="button" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span class="menu-bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
@@ -58,142 +73,211 @@
 
   <main id="top">
     <section class="hero">
-      <div class="hero-copy">
-        <h1>Hi, I'm Lee&nbsp;Bernard.</h1>
-        <p>I'm a software engineer. I finished my master's in computer science at Florida Gulf Coast University in December 2026, and I'm looking for software engineering or computer science roles.</p>
-        <p>In 2026 I led the build of a <a href="#robot-arm">robot arm that plays chess</a> and made a <a href="#ask-the-eagle">voice assistant</a> that answers questions for FGCU engineering students.</p>
-        <a class="btn btn-big" href="Lee_Bernard_Resume.pdf" download="Lee_Bernard_Resume.pdf"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Download my résumé (PDF)</a>
-        <p class="hero-links">You can also look at my code on <a href="https://github.com/Lerbernard" target="_blank" rel="noopener">GitHub</a>, find me on <a href="https://www.linkedin.com/in/lee-bernard-7596b81b2/" target="_blank" rel="noopener">LinkedIn</a> or email me at <a href="mailto:leemarvinbernard@gmail.com">leemarvinbernard@gmail.com</a>.</p>
-      </div>
-
-      <div class="game">
-        <div class="game-head">
-          <h2>Tic-tac-toe</h2>
-          <div class="seg" role="group" aria-label="Difficulty">
-            <span class="seg-thumb" aria-hidden="true"></span>
-            <button class="seg-btn is-active" type="button" data-level="easy" aria-pressed="true">Easy</button>
-            <button class="seg-btn" type="button" data-level="hard" aria-pressed="false">Hard</button>
+      <div class="wrap">
+        <h1>Lee Bernard</h1>
+        <div class="hero-copy">
+          <p>I'm a software engineer. I finished my master's in computer science at Florida Gulf Coast University in December 2026, and I'm looking for software engineering or computer science roles.</p>
+          <p>In 2026 I led the build of a <a href="#robot-arm">robot arm that plays chess</a> and made a <a href="#ask-the-eagle">voice assistant</a> for FGCU engineering students.</p>
+          <a class="btn btn-big" href="Lee_Bernard_Resume.pdf" download="Lee_Bernard_Resume.pdf"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Download my résumé (PDF)</a>
+        </div>
+        <div class="stage">
+          <div class="scene" id="scene">
+            <div class="board" id="board" role="group" aria-label="Tic-tac-toe board, columns A to C, rows 1 to 3">
+              <button class="cell" type="button" data-i="0"></button>
+              <button class="cell" type="button" data-i="1"></button>
+              <button class="cell" type="button" data-i="2"></button>
+              <button class="cell" type="button" data-i="3"></button>
+              <button class="cell" type="button" data-i="4"></button>
+              <button class="cell" type="button" data-i="5"></button>
+              <button class="cell" type="button" data-i="6"></button>
+              <button class="cell" type="button" data-i="7"></button>
+              <button class="cell" type="button" data-i="8"></button>
+            </div>
+            <div class="tray" id="tray" aria-hidden="true"><svg viewBox="0 0 124 100"><use href="#piece-x" x="4" y="16" width="62" height="62"/><use href="#piece-x" x="56" y="20" width="62" height="62"/><use href="#piece-x" x="28" y="2" width="66" height="66"/><path d="M0 50h124v44a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6z"/></svg></div>
+            <svg class="arm" aria-hidden="true" focusable="false"></svg>
           </div>
         </div>
-        <div class="board" id="board" role="group" aria-label="Tic-tac-toe board">
-          <button class="cell" type="button" data-i="0"></button>
-          <button class="cell" type="button" data-i="1"></button>
-          <button class="cell" type="button" data-i="2"></button>
-          <button class="cell" type="button" data-i="3"></button>
-          <button class="cell" type="button" data-i="4"></button>
-          <button class="cell" type="button" data-i="5"></button>
-          <button class="cell" type="button" data-i="6"></button>
-          <button class="cell" type="button" data-i="7"></button>
-          <button class="cell" type="button" data-i="8"></button>
+      </div>
+      <div class="play">
+        <div class="wrap">
+          <p class="play-status" id="gameStatus" role="status">You're O. Pick a square.</p>
+          <div class="play-controls">
+            <div class="seg" role="group" aria-label="Difficulty">
+              <span class="seg-thumb" aria-hidden="true"></span>
+              <button class="seg-btn is-active" type="button" data-level="easy" aria-pressed="true">Easy</button>
+              <button class="seg-btn" type="button" data-level="hard" aria-pressed="false">Hard</button>
+            </div>
+            <button class="game-reset" type="button" id="resetGame">New game</button>
+          </div>
+          <p class="play-score">You <b id="scoreYou">0</b>, robot <b id="scoreAi">0</b>, draws <b id="scoreDraw">0</b></p>
+          <p class="play-note">Tic-tac-toe was my first project. On Hard, the best you can do is a draw.</p>
         </div>
-        <div class="game-foot">
-          <p id="gameStatus" role="status">You're O. Your move.</p>
-          <button class="game-reset" type="button" id="resetGame">New game</button>
-        </div>
-        <p class="sr-only" id="aiMove" role="status"></p>
-        <p class="game-score">You <b id="scoreYou">0</b>, computer <b id="scoreAi">0</b>, draws <b id="scoreDraw">0</b></p>
-        <p class="game-note">Tic-tac-toe was my first project. On Hard, the best you can do is a draw.</p>
       </div>
     </section>
 
-    <section class="section" id="projects">
-      <h2>Projects</h2>
-      <p class="section-intro">Things I made for classes, in the lab and on my own, newest first. Most of the code is on <a href="https://github.com/Lerbernard" target="_blank" rel="noopener">GitHub</a>.</p>
+    <section id="projects">
+      <div class="wrap section-head">
+        <h2>Projects</h2>
+        <p>Things I made for classes, in the lab and on my own. Most of the code is on <a href="https://github.com/Lerbernard" target="_blank" rel="noopener">GitHub</a>.</p>
+      </div>
 
-      <article class="project" id="robot-arm">
-        <div class="project-text">
-          <h3>A robot arm that plays chess</h3>
-          <p class="when">August to October 2026, VIPER Lab at FGCU</p>
-          <p>A Dobot Magician arm that plays chess against a person on a real board. I led the build and worked on it with Jeremy Goldberg. You make your move, and a webcam above the board works out what changed. The chess engine Stockfish, running on a Raspberry Pi 5, picks a reply. Then the arm lifts the piece with an air-powered claw and moves it. A small ESP32-S3 touchscreen runs the setup, the calibration and the game.</p>
-          <p>Some of the fixes were low tech. The camera couldn't tell black and white pieces from black and white squares, so we printed the pieces in blue and green. We couldn't control how far the claw opened, so there's a zip tie on it.</p>
-          <p>We presented it at FGCU AI Day 2026.</p>
-          <p class="made-with">Python, OpenCV, Stockfish, Raspberry Pi, ESP32</p>
-          <p class="links"><a href="https://github.com/Lerbernard/ChessPlayingRobotArm" target="_blank" rel="noopener">Code on GitHub</a> <a href="poster-robotic-chess-engine.pdf" target="_blank" rel="noopener">Our poster (PDF)</a></p>
+      <article class="chess" id="robot-arm">
+        <div class="wrap">
+          <figure class="chess-photo">
+            <img src="images/robot-arm.jpg" alt="The white and black Dobot arm on a lab table with its claw over a chessboard of green and blue 3D-printed pieces" width="1300" height="1190">
+            <figcaption>The arm in the VIPER Lab, with the webcam behind it and the touchscreen on the left.</figcaption>
+          </figure>
+          <div class="chess-text">
+            <h3>A robot arm that plays chess</h3>
+            <p class="when">August to October 2026, VIPER Lab at FGCU</p>
+            <p>A Dobot Magician arm that plays chess against a person on a real board. I led the build and worked on it with Jeremy Goldberg. You make your move, a webcam above the board works out what changed, and the arm plays back. We presented it at FGCU AI Day 2026.</p>
+            <p>Some of the fixes were low tech. The camera couldn't tell black and white pieces from black and white squares, so we printed the pieces in blue and green. We couldn't control how far the claw opened, so there's a zip tie on it.</p>
+            <p class="made-with">Python, OpenCV, Stockfish, Raspberry Pi, ESP32</p>
+            <p class="links"><a href="https://github.com/Lerbernard/ChessPlayingRobotArm" target="_blank" rel="noopener">Code on GitHub</a> <a href="poster-robotic-chess-engine.pdf" target="_blank" rel="noopener">Our poster (PDF)</a></p>
+          </div>
         </div>
-        <figure>
-          <img src="images/robot-arm.jpg" alt="The white and black Dobot arm on a lab table with its claw over a chessboard of green and blue 3D-printed pieces" width="1300" height="1190">
-          <figcaption>The arm in the VIPER Lab, with the webcam behind it and the touchscreen on the left.</figcaption>
-        </figure>
+        <div class="demo" id="demo">
+          <div class="wrap">
+            <div class="demo-board"><svg id="chessboard" viewBox="0 0 800 800" role="img" aria-label="A chessboard with blue and green pieces that shows each step of one turn"></svg></div>
+            <div class="demo-steps">
+              <h4>One turn, step by step</h4>
+              <ol>
+                <li><button type="button" data-step="0" aria-pressed="true">You move a piece</button><p>Say you open with e4.</p></li>
+                <li><button type="button" data-step="1" aria-pressed="false">The webcam checks the board</button><p>It cuts the picture into 64 squares and marks each one green, blue or empty. Two squares changed, and only one legal move fits that.</p></li>
+                <li><button type="button" data-step="2" aria-pressed="false">Stockfish picks a reply</button><p>The chess engine runs on a Raspberry Pi 5 and plays at anywhere from 800 to 2000 Elo. Here it answers e5.</p></li>
+                <li><button type="button" data-step="3" aria-pressed="false">The arm plays it</button><p>The claw goes up to 50 mm above the board, high enough to clear a king, then straight across and down onto the pawn. Then it makes the same trip to the new square.</p></li>
+              </ol>
+            </div>
+          </div>
+        </div>
       </article>
 
-      <article class="project" id="ask-the-eagle">
-        <div class="project-text">
-          <h3>Ask the Eagle</h3>
-          <p class="when">Summer 2026</p>
-          <p>A voice and text assistant for FGCU's U.A. Whitaker College of Engineering. Students can ask about courses, advising, deadlines and the academic calendar, and it answers from the college's documents. It works in 20 languages. I built it on my own, and it isn't an official FGCU site.</p>
-          <p>The backend is FastAPI in Docker, and it uses retrieval-augmented generation (RAG). It searches a Pinecone index, reranks the results with Cohere, and has an LLM on Groq write the answer. You can ask by voice, and ElevenLabs reads the answer back. The frontend is Next.js and Tailwind, hosted on Vercel. A scraper looks for changes every day, and GitHub Actions reindexes the documents that changed and runs the tests.</p>
-          <p class="made-with">Python, FastAPI, Next.js, TypeScript, Pinecone, Supabase, Docker</p>
-          <p class="links"><a href="https://fgcu-speach-ai.vercel.app" target="_blank" rel="noopener">Try it</a> <a href="https://github.com/Lerbernard/fgcu-speach-ai" target="_blank" rel="noopener">Code on GitHub</a></p>
+      <article class="eagle" id="ask-the-eagle">
+        <p class="hello" role="img" aria-label="Hello in the 20 languages Ask the Eagle works in"><bdi lang="en" title="English">Hello</bdi> <bdi lang="es" title="Spanish">Hola</bdi> <bdi lang="pt" title="Portuguese">Olá</bdi> <bdi lang="fr" title="French">Bonjour</bdi> <bdi lang="de" title="German">Hallo</bdi> <bdi lang="it" title="Italian">Ciao</bdi> <bdi lang="ru" title="Russian">Привет</bdi> <bdi lang="uk" title="Ukrainian">Привіт</bdi> <bdi lang="pl" title="Polish">Cześć</bdi> <bdi lang="el" title="Greek">Γεια σου</bdi> <bdi lang="nl" title="Dutch">Hoi</bdi> <bdi lang="sv" title="Swedish">Hej</bdi> <bdi lang="tr" title="Turkish">Merhaba</bdi> <bdi lang="zh" title="Chinese">你好</bdi> <bdi lang="tl" title="Tagalog">Kumusta</bdi> <bdi lang="hi" title="Hindi">नमस्ते</bdi> <bdi lang="ta" title="Tamil">வணக்கம்</bdi> <bdi lang="ko" title="Korean">안녕하세요</bdi> <bdi lang="ja" title="Japanese">こんにちは</bdi> <bdi lang="ar" title="Arabic">مرحبا</bdi></p>
+        <div class="wrap">
+          <div class="eagle-text">
+            <h3>Ask the Eagle</h3>
+            <p class="when">Summer 2026</p>
+            <p>A voice and text assistant for FGCU's U.A. Whitaker College of Engineering. Students can ask about courses, advising, deadlines and the academic calendar in any of 20 languages, and it answers from the college's documents. I built it on my own, and it isn't an official FGCU site.</p>
+            <p>The backend is FastAPI in Docker, and it uses retrieval-augmented generation (RAG). It searches a Pinecone index, reranks the results with Cohere, and has an LLM on Groq write the answer. You can ask by voice, and ElevenLabs reads the answer back. The frontend is Next.js and Tailwind, hosted on Vercel. A scraper looks for changes every day, and GitHub Actions reindexes the documents that changed and runs the tests.</p>
+            <p class="made-with">Python, FastAPI, Next.js, TypeScript, Pinecone, Supabase, Docker</p>
+            <p class="links"><a class="btn btn-big" href="https://fgcu-speach-ai.vercel.app" target="_blank" rel="noopener">Try it</a> <a href="https://github.com/Lerbernard/fgcu-speach-ai" target="_blank" rel="noopener">Code on GitHub</a></p>
+          </div>
+          <a class="eagle-shot" href="https://fgcu-speach-ai.vercel.app" target="_blank" rel="noopener"><img src="images/ask-the-eagle.jpg" alt="Ask the Eagle home screen, with a Start talking button and a list of 20 supported languages" width="800" height="800" loading="lazy"></a>
         </div>
-        <figure>
-          <a href="https://fgcu-speach-ai.vercel.app" target="_blank" rel="noopener"><img src="images/ask-the-eagle.jpg" alt="Ask the Eagle home screen, with a Start talking button and a list of 20 supported languages" width="800" height="800" loading="lazy"></a>
-        </figure>
       </article>
 
-      <article class="project" id="suncoast">
-        <div class="project-text">
+      <article class="suncoast" id="suncoast">
+        <div class="wrap">
           <h3>A security plan for Suncoast Credit Union</h3>
-          <p class="when">Spring 2026</p>
-          <p>For a class on information security and compliance (CIS 5377), Carlos Bolivar and I wrote a security program for Suncoast, Florida's largest credit union, using public information. We rated eight threats and compared the controls it seemed to have with the ones we'd add. Then we wrote an action plan based on the NIST Cybersecurity Framework and drafted a security policy.</p>
-          <p>We estimated the program would cost about $500,000 to $980,000 a year. An average breach costs $4.9 million. We presented the poster at FGCU's Eagle X. It was a class exercise, and Suncoast wasn't involved.</p>
-          <p class="made-with">Risk assessment, NIST CSF, GLBA, PCI-DSS, security policy</p>
-          <p class="links"><a href="poster-cybersecurity-suncoast.pdf" target="_blank" rel="noopener">Our poster (PDF)</a></p>
+          <div class="suncoast-text">
+            <p class="when">Spring 2026</p>
+            <p>For a class on information security and compliance (CIS 5377), Carlos Bolivar and I wrote a security program for Suncoast, Florida's largest credit union, using public information. We rated eight threats and compared the controls it seemed to have with the ones we'd add. Then we wrote an action plan based on the NIST Cybersecurity Framework and drafted a security policy.</p>
+            <p>We presented the poster at FGCU's Eagle X. It was a class exercise, and Suncoast wasn't involved.</p>
+            <p class="made-with">Risk assessment, NIST CSF, GLBA, PCI-DSS, security policy</p>
+            <p class="links"><a href="poster-cybersecurity-suncoast.pdf" target="_blank" rel="noopener">Our poster (PDF)</a></p>
+          </div>
+          <table class="risk">
+            <caption>The eight threats, by how likely they are and how bad they'd be</caption>
+            <thead><tr><td></td><th scope="col">Low chance</th><th scope="col">Medium chance</th><th scope="col">High chance</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span>High impact</span></th><td class="none"></td><td class="high"><b>High</b>Ransomware<br>Insider threat<br>Vendor breach<br>Data breach</td><td class="critical"><b>Critical</b>Phishing<br>Stolen logins</td></tr>
+              <tr><th scope="row"><span>Medium impact</span></th><td class="medium"><b>Medium</b>DDoS on banking services</td><td class="medium"><b>Medium</b>Unpatched software</td><td class="none"></td></tr>
+            </tbody>
+          </table>
+          <div class="cost">
+            <p>What our plan would cost next to a breach, drawn to scale</p>
+            <div class="bar plan"><i></i><span>Our program, per year: <b>about $500,000 to $980,000</b></span></div>
+            <div class="bar breach"><i></i><span>An average data breach: <b>$4.9 million</b></span></div>
+          </div>
         </div>
-        <figure>
-          <a href="poster-cybersecurity-suncoast.pdf" target="_blank" rel="noopener"><img src="images/cybersecurity-poster.jpg" alt="Our Eagle X poster on cybersecurity risk management for Suncoast Credit Union" width="1240" height="930" loading="lazy"></a>
-        </figure>
       </article>
 
-      <article class="project" id="unite-u">
-        <div class="project-text">
-          <h3>Unite U</h3>
-          <p class="when">August 2024 to May 2025</p>
-          <p>A campus events app for FGCU students that I built with five classmates, as an alternative to Corq, the existing events app. I did the backend in Supabase: user data, event listings and logins. I also helped plan the app's workflows and architecture in FlutterFlow, which is a no-code tool.</p>
-          <p>One of the lessons on our final poster was "No code does not mean no frustration."</p>
-          <p class="made-with">FlutterFlow, Supabase, Agile</p>
-          <p class="links"><a href="images/unite-u-poster.jpg" target="_blank" rel="noopener">Our poster</a></p>
+      <article class="unite" id="unite-u">
+        <div class="wrap">
+          <div class="unite-text">
+            <h3>Unite U</h3>
+            <p class="when">August 2024 to May 2025</p>
+            <p>A campus events app for FGCU students that I built with five classmates, as an alternative to Corq, the existing events app. I did the backend in Supabase: user data, event listings and logins. I also helped plan the app's workflows and architecture in FlutterFlow, which is a no-code tool.</p>
+            <p class="made-with">FlutterFlow, Supabase, Agile</p>
+            <p class="links"><a href="images/unite-u-poster.jpg" target="_blank" rel="noopener">Our poster</a></p>
+          </div>
+          <div class="unite-phone"><img src="images/unite-u-app.jpg" alt="Unite U home screen with lists of my events, today's events and upcoming events" width="328" height="632" loading="lazy"></div>
+          <figure class="unite-quote">
+            <blockquote>No code does not mean no frustration.</blockquote>
+            <figcaption>One of the lessons on our final poster</figcaption>
+          </figure>
         </div>
-        <figure class="phone">
-          <img src="images/unite-u-app.jpg" alt="Unite U home screen with lists of my events, today's events and upcoming events" width="328" height="632" loading="lazy">
-        </figure>
       </article>
 
-      <h3 class="more-title">Smaller projects</h3>
-      <div class="more">
-        <article>
+      <h3 class="wrap smaller-title">Smaller projects</h3>
+      <div class="squares">
+        <div class="square art-square"><svg viewBox="0 0 200 200" class="art art-rover" aria-hidden="true"><path class="beam" d="M154 70q8 14 0 28M166 62q14 22 0 44M178 54q20 30 0 60"/><g class="move"><rect class="c-white" x="42" y="62" width="92" height="50" rx="6"/><path class="c-blue" d="M50 62V44h46l10 18z"/><rect class="c-black" x="126" y="70" width="18" height="28" rx="4"/><circle class="c-white" cx="138" cy="78" r="4"/><circle class="c-white" cx="138" cy="90" r="4"/><path class="c-line" d="M62 44V24m0 0h12"/><rect class="c-green" x="52" y="76" width="50" height="22"/><path class="c-dark" d="M58 82h20M58 88h34" /></g><g class="wheels"><g><circle class="c-yellow" cx="62" cy="122" r="22"/><circle class="c-black" cx="62" cy="122" r="9"/><path class="c-dark" d="M62 102v40M42 122h40"/></g><g><circle class="c-yellow" cx="116" cy="122" r="22"/><circle class="c-black" cx="116" cy="122" r="9"/><path class="c-dark" d="M116 102v40M96 122h40"/></g></g><path class="c-line" d="M10 146h180"/></svg></div>
+        <article class="square" id="rover">
           <h4>Rover control code</h4>
           <p class="when">Fall 2024</p>
-          <p>C++ code for a small rover that drives itself. It reads the sensors and runs the wheel motors, and it has a test harness so I could check the code while the hardware kept changing. <a href="https://github.com/Lerbernard/RoverProject" target="_blank" rel="noopener">Code on GitHub</a></p>
+          <p>C++ code for a small rover that drives itself. It reads the sensors and runs the wheel motors, and it has a test harness so I could check the code while the hardware kept changing. <a href="https://github.com/Lerbernard/RoverProject" target="_blank" rel="noopener">Rover code</a></p>
         </article>
-        <article>
+        <div class="square art-square"><svg viewBox="0 0 200 200" class="art art-phish" aria-hidden="true"><g class="move"><rect class="c-white" x="34" y="74" width="122" height="80" rx="4"/><path class="c-dark" d="M36 78l59 44 59-44"/><path class="c-red" d="M130 130h18v16h-18z"/><path class="c-fishing" d="M118-40V84"/><circle class="c-ring" cx="118" cy="90" r="6"/><path class="c-hook" d="M118 98v50a22 22 0 0 1-44 0v-8l12 10"/></g></svg></div>
+        <article class="square" id="phishing">
           <h4>Phishing quiz</h4>
           <p class="when">March to May 2024</p>
           <p>A web quiz that teaches people to spot phishing and scams. I connected the pages, fixed the quiz logic and tested it on different devices. HTML, CSS and JavaScript.</p>
         </article>
-        <article>
+        <div class="square art-square"><svg viewBox="0 0 200 200" class="art art-tests" aria-hidden="true"><rect class="c-white" x="22" y="36" width="156" height="128" rx="5"/><path class="c-blue" d="M22 58V41a5 5 0 0 1 5-5h146a5 5 0 0 1 5 5v17z"/><g class="c-bar"><path d="M70 82h84M70 106h62M70 130h76"/></g><g class="ticks"><path d="M38 82l7 7 13-14"/><path d="M38 106l7 7 13-14"/><path d="M38 130l7 7 13-14"/></g><path class="c-yellow cursor" d="M140 118l34 32-16 1 8 17-9 4-8-17-10 11z"/></svg></div>
+        <article class="square" id="reddit">
           <h4>Automated tests for Reddit</h4>
           <p class="when">Spring 2024</p>
           <p>Browser tests I wrote for a software testing class. They log in, create a post, search, and check the home, subreddit and user pages. Java, Selenium WebDriver, TestNG and Maven.</p>
         </article>
-        <article>
+        <div class="square art-square"><svg viewBox="0 0 200 200" class="art art-farm" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><rect class="c-green2" width="200" height="200"/><path class="c-road" d="M0 104h200M88 104v96"/><g class="rows"><path d="M12 14h70M12 28h70M12 42h70M12 56h70M12 70h70M12 84h70"/></g><g class="rows y"><path d="M106 122v70M120 122v70M134 122v70M148 122v70M162 122v70M176 122v70M190 122v70"/></g><path class="c-red" d="M108 46l36-28 36 28v44h-72z"/><path class="c-roof" d="M100 50l44-34 44 34"/><rect class="c-white" x="128" y="58" width="32" height="32"/><path class="c-dark2" d="M128 58l32 32M160 58l-32 32M128 58h32v32h-32z"/><circle class="c-blue" cx="42" cy="152" r="26"/><path class="c-line" d="M30 148q6-5 12 0t12 0M32 158q5-4 10 0t10 0"/></svg></div>
+        <article class="square" id="farm">
           <h4>Farm dashboard</h4>
           <p class="when">Fall 2023</p>
-          <p>A Windows desktop app for running a farm, made with two classmates. You place buildings and crops on a map, and it shows each crop's name, price and location. We tried to make it easy for someone who isn't very technical. C#, .NET and Windows Forms. <a href="https://github.com/YPNNCC/CenTermProject" target="_blank" rel="noopener">Code on GitHub</a></p>
+          <p>A Windows app for running a farm, made with two classmates. You place buildings and crops on a map, and it shows each crop's name, price and location. C#, .NET and Windows Forms. <a href="https://github.com/YPNNCC/CenTermProject" target="_blank" rel="noopener">Farm code</a></p>
         </article>
-        <article>
+        <div class="square art-square"><svg viewBox="0 0 200 200" class="art art-ttt" aria-hidden="true"><path class="c-line thick" d="M76 24v152M124 24v152M24 76h152M24 124h152"/><g class="po-a"><use href="#piece-o" x="31" y="31" width="38" height="38"/></g><use href="#piece-o" x="81" y="81" width="38" height="38"/><use href="#piece-o" x="131" y="131" width="38" height="38"/><use href="#piece-x" x="131" y="31" width="38" height="38"/><use href="#piece-x" x="31" y="81" width="38" height="38"/><path class="strike" d="M22 22l156 156"/></svg></div>
+        <article class="square" id="tic-tac-toe">
           <h4>Tic-tac-toe</h4>
           <p class="when">March 2023 to now</p>
-          <p>My first project. It started as a two-player game in C++ with SFML. I rebuilt it in Flutter so it runs on phones, and added a one-player mode with easy and hard settings. The one at the top of this page is the third version, in JavaScript. <a href="https://github.com/Lerbernard/sfmlproject-tictactoe" target="_blank" rel="noopener">C++ code on GitHub</a></p>
+          <p>My first project. It started as a two-player game in C++ with SFML. I rebuilt it in Flutter with a one-player mode, and the one at the top of this page is the third version. <a href="https://github.com/Lerbernard/sfmlproject-tictactoe" target="_blank" rel="noopener">C++ code</a></p>
+        </article>
+        <div class="square art-square"><svg viewBox="0 0 200 200" class="art art-tray" aria-hidden="true"><g class="move"><use href="#piece-o" x="24" y="74" width="58" height="58"/><use href="#piece-x" x="118" y="72" width="60" height="60"/><use href="#piece-x" x="46" y="38" width="58" height="58"/><use href="#piece-o" x="98" y="34" width="54" height="54"/><use href="#piece-o" x="74" y="72" width="58" height="58"/><path class="c-white" d="M20 104h160v52a8 8 0 0 1-8 8H28a8 8 0 0 1-8-8z"/><path class="a-shade" d="M20 146h160v10a8 8 0 0 1-8 8H28a8 8 0 0 1-8-8z"/></g></svg></div>
+        <article class="square" id="more-code">
+          <h4>The rest of my code</h4>
+          
+          <p>Most of what I make for classes and for fun ends up on GitHub. <a href="https://github.com/Lerbernard" target="_blank" rel="noopener">github.com/Lerbernard</a></p>
         </article>
       </div>
     </section>
 
-    <section class="section split" id="experience">
-      <h2>Experience</h2>
-      <div>
-        <article class="job">
-          <h3>Lab Assistant, VIPER Lab</h3>
-          <p class="when">Florida Gulf Coast University, January to December 2026</p>
+    <section class="experience" id="experience">
+      <div class="wrap">
+        <h2>Experience</h2>
+        <p class="chart-key"><span class="degree">Degrees</span> <span class="work">Jobs</span> <span class="made">Things I made</span></p>
+        <div class="chart">
+          <ol class="chart-years" aria-hidden="true"><li>2023</li><li>2024</li><li>2025</li><li>2026</li></ol>
+          <ol class="chart-bars" aria-label="Jobs, degrees and projects from 2023 to 2026">
+          <li class="degree" style="--s:1;--e:30;--lane:1"><a href="#about">B.S. in Software Engineering, from fall 2021</a></li>
+          <li class="degree late" style="--s:32;--e:49;--lane:1"><a href="#about">M.S. in Computer Science</a></li>
+          <li class="work" style="--s:1;--e:30;--lane:2"><a href="#learning-hub">Learning Hub Student Advisor</a></li>
+          <li class="work" style="--s:18;--e:21;--lane:3"><a href="#chery">Web Developer Intern</a></li>
+          <li class="work late" style="--s:37;--e:49;--lane:2"><a href="#viper">Lab Assistant, VIPER Lab</a></li>
+          <li class="made" style="--s:3;--e:49;--lane:7"><a href="#tic-tac-toe">Tic-tac-toe</a></li>
+          <li class="made" style="--s:8;--e:13;--lane:5"><a href="#farm">Farm dashboard</a></li>
+          <li class="made" style="--s:13;--e:17;--lane:4"><a href="#reddit">Reddit tests</a></li>
+          <li class="made" style="--s:15;--e:18;--lane:6"><a href="#phishing">Phishing quiz</a></li>
+          <li class="made" style="--s:20;--e:25;--lane:4"><a href="#rover">Rover</a></li>
+          <li class="made" style="--s:20;--e:30;--lane:5"><a href="#unite-u">Unite U</a></li>
+          <li class="made late" style="--s:37;--e:41;--lane:4"><a href="#suncoast">Suncoast security plan</a></li>
+          <li class="made late" style="--s:40;--e:41;--lane:3"><a href="#research">IEEE paper</a></li>
+          <li class="made at-end late" style="--s:41;--e:45;--lane:6"><a href="#ask-the-eagle">Ask the Eagle</a></li>
+          <li class="made at-end late" style="--s:44;--e:47;--lane:5"><a href="#robot-arm">Chess robot arm</a></li>
+          </ol>
+        </div>
+
+        <article class="job" id="viper" style="--months:12">
+          <div><h3>Lab Assistant, VIPER Lab</h3><p class="when">Florida Gulf Coast University<br>January to December 2026</p></div>
           <ul>
             <li>Kept the lab's VR/AR headsets and PCs working, installed Windows, Oculus, Steam and NVIDIA updates, and set up new hardware</li>
             <li>Helped students and faculty get their VR and AR projects working, and tested tools for them to use</li>
@@ -201,9 +285,8 @@
             <li>Built the lab's <a href="#robot-arm">chess-playing robot arm</a> with Jeremy Goldberg</li>
           </ul>
         </article>
-        <article class="job">
-          <h3>Learning Hub Student Advisor</h3>
-          <p class="when">Florida Gulf Coast University, January 2023 to May 2025</p>
+        <article class="job" id="learning-hub" style="--months:29">
+          <div><h3>Learning Hub Student Advisor</h3><p class="when">Florida Gulf Coast University<br>January 2023 to May 2025</p></div>
           <ul>
             <li>Tutored engineering students one-on-one</li>
             <li>Coached them on study habits, time management and problem-solving</li>
@@ -211,9 +294,8 @@
             <li>Ran peer-learning workshops and put together resources for new mentors</li>
           </ul>
         </article>
-        <article class="job">
-          <h3>Web Developer Intern</h3>
-          <p class="when">Chery Health Care, North Port, Florida, June to August 2024</p>
+        <article class="job" id="chery" style="--months:3">
+          <div><h3>Web Developer Intern</h3><p class="when">Chery Health Care, North Port, Florida<br>June to August 2024</p></div>
           <ul>
             <li>Built the company's website with a small team, using Next.js, React, TypeScript, HTML and CSS</li>
             <li>Wrote an email service that sends client inquiries to the company automatically</li>
@@ -224,25 +306,41 @@
       </div>
     </section>
 
-    <section class="section split" id="research">
-      <h2>Research</h2>
-      <article>
-        <h3>Augmented Reality for Corporate Sustainability Reporting: An Interactive Carbon Footprint System</h3>
-        <p class="when">Anuvinda Balan, Lee Bernard and Md Baharul Islam. <cite>Proc. 2026 International Conference on Integrated Intelligence and Cognitive Engineering (ICIICE)</cite>, Dubai, 18-19 April 2026, pp. 1-6. IEEE. <a href="https://doi.org/10.1109/ICIICE69672.2026.11565311" target="_blank" rel="noopener">doi:10.1109/ICIICE69672.2026.11565311</a></p>
-        <p>Companies report their emissions in long PDFs full of numbers that are hard to picture. For a graduate class at FGCU, we built an Android app that recognizes the Herc Rentals logo and floats three spheres above it, one each for Scope 1, 2 and 3 greenhouse gas emissions. The bigger the sphere, the bigger the number. Tap one and it shows what's in that number and what it equals in trees planted, EV charges or gallons of diesel. The data is from the company's own reports for 2022 to 2024.</p>
-        <p>Six people tested it and filled out two standard surveys, SUS for usability and NASA-TLX for workload. The average SUS score was 77.9 out of 100. Our target was 75.</p>
-        <p class="made-with">Unity, AR Foundation, C#, Android</p>
-        <p class="links"><a href="https://doi.org/10.1109/ICIICE69672.2026.11565311" target="_blank" rel="noopener">Read it on IEEE</a> <a href="paper-ar-sustainability.pdf" target="_blank" rel="noopener">Accepted version (PDF)</a></p>
-      </article>
+    <section class="research" id="research">
+      <div class="wrap">
+        <h2>Research</h2>
+        <div class="research-text">
+          <h3>Augmented Reality for Corporate Sustainability Reporting: An Interactive Carbon Footprint System</h3>
+          <p>Companies report their emissions in long PDFs full of numbers that are hard to picture. For a graduate class at FGCU, we built an Android app that recognizes the Herc Rentals logo and floats three spheres above it, one for each scope of greenhouse gas emissions. The bigger the sphere, the bigger the number.</p>
+          <p>Six people tested it and filled out two standard surveys, SUS for usability and NASA-TLX for workload. The average SUS score was 77.9 out of 100. Our target was 75.</p>
+          <p class="made-with">Unity, AR Foundation, C#, Android</p>
+          <p class="links"><a href="https://doi.org/10.1109/ICIICE69672.2026.11565311" target="_blank" rel="noopener">Read it on IEEE</a> <a href="paper-ar-sustainability.pdf" target="_blank" rel="noopener">Accepted version (PDF)</a></p>
+        </div>
+        <div class="lab" id="lab">
+          <p class="lab-hint">These are the same numbers the app uses, from Herc Rentals' own reports. Tap a sphere.</p>
+          <div class="years" role="group" aria-label="Year"><button type="button" data-year="2022" aria-pressed="false">2022</button><button type="button" data-year="2023" aria-pressed="false">2023</button><button type="button" data-year="2024" aria-pressed="true">2024</button></div>
+          <div class="spheres" role="group" aria-label="Emissions by scope">
+            <button type="button" class="sphere" data-scope="1" aria-pressed="false" style="--size:.9"><span class="ball"><span>Scope 1</span></span></button>
+            <button type="button" class="sphere" data-scope="2" aria-pressed="false" style="--size:.26"><span class="ball"><span>Scope 2</span></span></button>
+            <button type="button" class="sphere" data-scope="3" aria-pressed="true" style="--size:1"><span class="ball"><span>Scope 3</span></span></button>
+          </div>
+          <div class="readout">
+            <p class="readout-main" role="status"><span id="which">Scope 3 in 2024</span> <b id="tons">183,425</b> metric tons of CO<sub>2</sub>e</p>
+            <p id="scopeWhat"></p>
+            <p id="scopeSame"></p>
+          </div>
+        </div>
+        <p class="cite">Anuvinda Balan, Lee Bernard and Md Baharul Islam. <cite>Proc. 2026 International Conference on Integrated Intelligence and Cognitive Engineering (ICIICE)</cite>, Dubai, 18-19 April 2026, pp. 1-6. IEEE. <a href="https://doi.org/10.1109/ICIICE69672.2026.11565311" target="_blank" rel="noopener">doi:10.1109/ICIICE69672.2026.11565311</a></p>
+      </div>
     </section>
 
-    <section class="section split" id="about">
-      <h2>About me</h2>
-      <div class="about">
+    <section class="about" id="about">
+      <div class="wrap">
         <img src="images/lee-bernard.jpg" alt="Lee Bernard" width="800" height="800" loading="lazy">
-        <div>
-          <p>I live in North Port, Florida. I went to FGCU for software engineering and stayed for a master's in computer science. While I was there I tutored other engineering students for more than two years, worked in the VR/AR lab and co-wrote a paper that IEEE published.</p>
-          <p>I speak English and Haitian Creole fluently, and my French is intermediate.</p>
+        <div class="about-text">
+          <h2>About me</h2>
+          <p class="lead">I live in North Port, Florida. I went to FGCU for software engineering and stayed for a master's in computer science. While I was there I tutored other engineering students for more than two years, worked in the VR/AR lab and co-wrote a paper that IEEE published.</p>
+          <p class="lead">I speak English and Haitian Creole fluently, and my French is intermediate.</p>
           <dl>
             <dt>Education</dt>
             <dd>M.S. in Computer Science, FGCU, December&nbsp;2026<br>B.S. in Software Engineering, FGCU, May&nbsp;2025</dd>
@@ -257,21 +355,21 @@
   </main>
 
   <footer class="footer">
-    <section class="split" id="contact">
+    <section class="wrap" id="contact">
       <h2>Contact</h2>
-      <div>
-        <p>Email is the fastest way to reach me. I live in Florida, and I'm open to relocating.</p>
-        <ul class="contact-links">
-          <li><a href="mailto:leemarvinbernard@gmail.com"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span>leemarvinbernard@gmail.com</span></a></li>
-          <li><a href="https://github.com/Lerbernard" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg><span>github.com/Lerbernard</span></a></li>
-          <li><a href="https://www.linkedin.com/in/lee-bernard-7596b81b2/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span>LinkedIn</span></a></li>
-        </ul>
-      </div>
+      <p>Email is the fastest way to reach me. I live in Florida, and I'm open to relocating.</p>
+      <a class="big-email" href="mailto:leemarvinbernard@gmail.com">leemarvinbernard<wbr>@gmail.com</a>
+      <ul class="contact-links">
+        <li><a href="mailto:leemarvinbernard@gmail.com"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span>Email</span></a></li>
+        <li><a href="https://github.com/Lerbernard" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg><span>GitHub</span></a></li>
+        <li><a href="https://www.linkedin.com/in/lee-bernard-7596b81b2/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span>LinkedIn</span></a></li>
+      </ul>
     </section>
-    <div class="footer-end">
+    <div class="wrap footer-end">
       <p>© <span id="year">2026</span> Lee Bernard</p>
       <a href="#top">Back to top</a>
     </div>
+    <div class="rank" aria-hidden="true"><svg class="g" viewBox="0 0 100 100"><use href="#rook"/></svg><svg class="g" viewBox="0 0 100 100"><use href="#knight"/></svg><svg class="g" viewBox="0 0 100 100"><use href="#bishop"/></svg><svg class="g" viewBox="0 0 100 100"><use href="#queen"/></svg><svg class="g" viewBox="0 0 100 100"><use href="#king"/></svg><svg class="g" viewBox="0 0 100 100"><use href="#bishop"/></svg><svg class="g" viewBox="0 0 100 100"><use href="#knight"/></svg><svg class="g" viewBox="0 0 100 100"><use href="#rook"/></svg><svg class="b" viewBox="0 0 100 100"><use href="#rook"/></svg><svg class="b" viewBox="0 0 100 100"><use href="#knight"/></svg><svg class="b" viewBox="0 0 100 100"><use href="#bishop"/></svg><svg class="b" viewBox="0 0 100 100"><use href="#queen"/></svg><svg class="b" viewBox="0 0 100 100"><use href="#king"/></svg><svg class="b" viewBox="0 0 100 100"><use href="#bishop"/></svg><svg class="b" viewBox="0 0 100 100"><use href="#knight"/></svg><svg class="b" viewBox="0 0 100 100"><use href="#rook"/></svg></div>
   </footer>
 
   <dialog class="resume-dialog" id="resumeDialog" aria-labelledby="resumeDialogTitle">
@@ -282,11 +380,12 @@
     </div>
     <div class="resume-body">
       <iframe class="resume-pdf" title="Lee Bernard's résumé (PDF)" data-src="Lee_Bernard_Resume.pdf#view=FitH&amp;toolbar=0"></iframe>
-      <img class="resume-img" src="images/resume-preview.jpg" alt="Lee Bernard's résumé" width="1275" height="1650" loading="lazy">
+      <button class="resume-img" type="button" aria-label="My résumé, press to zoom in or out"><img src="images/resume-preview.jpg" alt="Lee Bernard's résumé" width="1275" height="1650" loading="lazy"></button>
+      <p class="resume-tip">Tap the page to zoom in.</p>
     </div>
   </dialog>
 
-
+  <script src="arm.js" defer></script>
   <script src="script.js" defer></script>
 </body>
 </html>
